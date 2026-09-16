@@ -1,0 +1,71 @@
+---
+import '../../src/styles/global.css';
+import CaseCard from '../components/CaseCard.astro';
+
+type Case = {
+  id: string; title: string; summary?: string; client?: string; period?: { label?: string };
+  stack?: string[]; facts?: { value: string; verified?: boolean; id?: string }[];
+  media?: { path: string; alt?: string; caption?: string }[]; project_url?: string;
+};
+
+const cases: Case[] = [
+  {
+    id: 'aiforcrm', title: 'ИИ-подборщик по каталогу для 1С-Битрикс',
+    summary: 'On-premise модуль уточняет запрос посетителя, работает с разрешёнными данными каталога и документов и включает ролевые шаблоны со своими настройками диалога.',
+    period: { label: 'Июль 2026' }, stack: ['PHP', 'JavaScript', '1С-Битрикс', 'OpenAI-compatible API'],
+    media: [{ path: '/images/products/aiforcrm/fl-cover.png', alt: 'ИИ-подборщик по каталогу для 1С-Битрикс' }], project_url: 'https://colorit38.wpmix.net/'
+  },
+  {
+    id: 'simple_review', title: 'SimpleReview: правки сайта до результата',
+    summary: 'Клиент присылает ссылку и описывает изменение. Команда вносит правку, проверяет страницу и показывает результат.',
+    period: { label: 'С мая 2026' }, stack: ['HTML, CSS и JavaScript', 'WordPress и PHP', 'React, Vue и Next.js'],
+    media: [{ path: '/images/products/simple_review/fl-cover.png', alt: 'Обложка кейса SimpleReview' }]
+  },
+  {
+    id: 'drillz', title: 'Drillz — тренажёр переговоров',
+    summary: 'AI-тренажёр помогает менеджерам отрабатывать реальные диалоги, получать разбор и улучшать качество коммуникаций.',
+    period: { label: '2025–2026' }, stack: ['Python', 'AI', 'Telegram'],
+    media: [{ path: '/images/products/drillz/01-drillz-landing.png', alt: 'Drillz — тренажёр переговоров' }]
+  },
+  {
+    id: 'vagon_sql_platform', title: 'Vagon — аналитик данных на естественном языке',
+    summary: 'Пользователь задаёт вопрос обычными словами и получает проверяемый ответ, таблицу или график из рабочих данных.',
+    period: { label: '2025' }, stack: ['Python', 'SQL', 'LLM'],
+    media: [{ path: '/images/products/vagon_sql_platform/fl-cover.png', alt: 'Vagon — аналитик данных' }]
+  }
+];
+
+const selectedId = Astro.url.searchParams.get('case');
+const selected = cases.find((item) => item.id === selectedId);
+const pageTitle = selected ? `${selected.title} — кейс` : 'Кейсы AI-разработки для бизнеса';
+---
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width" />
+    <title>{pageTitle}</title>
+    <meta name="description" content="Реализованные AI-системы, сервисы автоматизации и корпоративные платформы." />
+    <link rel="canonical" href={`https://habab.ru/ai${selected ? `/${selected.id}` : ''}`} />
+  </head>
+  <body>
+    <header>
+      <p class="mb-2 text-xs font-extrabold uppercase tracking-widest text-blue-700">{selected ? 'Кейс' : 'AI-портфолио'}</p>
+      <h1 class="max-w-4xl text-4xl font-bold leading-tight tracking-tight md:text-6xl">{selected?.title ?? 'Кейсы AI-разработки'}</h1>
+      <p class="mt-4 max-w-3xl text-lg text-gray-600">{selected?.summary ?? 'Здесь собраны реализованные системы: что требовалось сделать, как устроено решение и какой результат получил заказчик.'}</p>
+      <nav class="my-6 flex flex-wrap gap-4 text-sm" aria-label="Разделы сайта">
+        <a href="/products">Все продукты</a><a href="/ai.md">Markdown</a><a href="/ai.pdf">PDF</a>
+      </nav>
+    </header>
+
+    {selected && <section class="mb-10 border border-stone-300 bg-stone-50 p-5 md:p-8">
+      <CaseCard item={selected} expanded />
+    </section>}
+
+    <section class="mt-10">
+      <h2 class="mb-3 text-3xl font-bold">{selected ? 'Остальные кейсы' : 'Все кейсы'}</h2>
+      <div class="divide-y divide-gray-200">
+        {cases.filter((item) => item.id !== selected?.id).map((item) => <CaseCard item={item} />)}
+      </div>
+    </section>
+    <footer class="mt-12 border-t border-gray-200 pt-6"><h2 class="text-2xl font-bold">Связаться</h2><p><a href="mailto:mail@habab.ru">mail@habab.ru</a> · <a href="https://t.me/onoutnoxon">@onoutnoxon</a></p></footer>
+  </body>
+</html>

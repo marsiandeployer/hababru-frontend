@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { background: #f3f0e8; }
+body { @apply mx-auto min-h-screen max-w-[1180px] bg-white px-6 py-11 text-gray-800; }
+a { @apply text-blue-700 no-underline hover:underline; }
+summary { @apply cursor-pointer list-none; }
+summary::-webkit-details-marker { display: none; }

@@ -1,0 +1,8 @@
+---
+import CaseBody from './CaseBody.astro';
+const { item, expanded = false } = Astro.props;
+---
+<article id={item.id} class="scroll-mt-4 py-4">
+  {expanded ? <h2 class="text-2xl font-semibold">{item.title}</h2> : <details><summary class="flex cursor-pointer list-none items-center gap-2 text-xl font-semibold"><span class="text-gray-400">▶</span>{item.title}</summary><div class="pt-3"><CaseBody item={item} /></div></details>}
+  {expanded && <CaseBody item={item} />}
+</article>
